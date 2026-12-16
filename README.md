@@ -25,7 +25,7 @@ With no Supabase keys the app runs in **demo mode** on six sample Bhagavad Gita 
 
 ```bash
 npm test          # schema, editorial checks, pipeline (vitest)
-npm run db:test   # migrations + seeds on a throwaway Postgres, 26 RLS/API checks
+npm run db:test   # migrations + seeds on a throwaway Postgres, 25 RLS/API checks
 npm run typecheck
 ```
 
