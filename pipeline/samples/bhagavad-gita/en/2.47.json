@@ -1,0 +1,29 @@
+{
+  "book": "bhagavad-gita",
+  "language": "en",
+  "model": "claude-opus-5-5 (Claude Code session)",
+  "created_at": "2026-12-16T20:00:00Z",
+  "prompt_version": "lesson-v1",
+  "issues": [],
+  "ref": "2.47",
+  "draft": {
+    "title": "When you are afraid of making the wrong decision",
+    "working_translation": "Your right is to the action alone, never to its fruits. Do not let the fruit of action be your motive, and do not be attached to not acting.",
+    "context": "Arjuna has refused to fight, overwhelmed by grief and doubt at the prospect of facing his own teachers and relatives. In this part of Chapter 2, Krishna begins to explain how a person can act without being crushed by anxiety about results. This verse is one of the most quoted lines of the Gita.",
+    "simple_meaning": "Your responsibility is to do your work sincerely and well. The results are not entirely in your control, so don't let them become the only reason you act, and don't use that uncertainty as an excuse to do nothing.",
+    "deeper_meaning": "Many traditional commentators read this verse as the foundation of karma yoga, the discipline of action. It does not say results are unimportant; it says the doer's claim is over the action, while outcomes depend on many other factors. The verse also warns against the opposite error: withdrawing from action altogether. Commentators differ on emphasis. Some stress inner freedom from craving, others stress offering one's actions to the divine, but most agree that the teaching is about the doer's inner attitude rather than indifference to consequences.",
+    "modern_application": "Imagine you have prepared for months for a job interview or a promotion. The decision depends on budgets, other candidates and the mood of a panel. If all your attention goes to the outcome, the worry itself can make your preparation and performance worse.\n\nThe verse suggests a different focus: put your full energy into what you can shape, such as your preparation, your honesty and the quality of your work, and hold the result more lightly. That is not giving up on the goal. It is refusing to let fear of the result paralyse the action.",
+    "reflection_question": "Where are you currently spending more energy worrying about an outcome than improving the actions that could influence it?",
+    "audio_script": "Welcome to today's lesson from the Bhagavad Gita, chapter two, verse forty-seven.\n\nHere is the verse in plain English: Your right is to the action alone, never to its fruits. Do not let the fruit of action be your motive, and do not be attached to not acting.\n\nTo understand it, picture the setting. Arjuna, a skilled warrior, stands between two armies. On the other side are his teachers, cousins and elders. He is so torn that he puts down his bow and says he will not fight. Krishna, his friend and charioteer, begins to answer him, and this verse is at the heart of that answer.\n\nIn simple terms, it says: your responsibility is to act sincerely and well. The outcome depends on many things beyond you. So don't make the result your only reason for acting, and don't let uncertainty push you into doing nothing at all.\n\nTraditional teachers call this karma yoga, the path of action. It is not a teaching of indifference. It is a teaching about where to place your attention.\n\nThink about something you are working towards right now. Maybe an exam, a job application, a difficult conversation. Notice how much of your energy goes into imagining the result, good or bad. Now notice how much goes into the preparation itself. The verse invites you to move your attention back to the part you can actually shape.\n\nHere is a question to sit with today: Where are you spending more energy worrying about an outcome than improving the actions that could influence it?\n\nThank you for listening.",
+    "topics": [
+      "fear-of-failure",
+      "expectations",
+      "detachment"
+    ],
+    "related_refs": [
+      "2.48",
+      "3.19"
+    ],
+    "editor_notes": "Translation of 'mā te saṅgo 'stv akarmaṇi' as 'do not be attached to not acting' follows the common reading; please confirm wording. Commentator positions are summarised generally; no individual commentator is quoted."
+  }
+}
