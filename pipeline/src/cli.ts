@@ -6,7 +6,7 @@
  *   draft   <book> <refs> [--lang en]    Claude drafts lessons into output/drafts (needs ANTHROPIC_API_KEY or `ant auth login`)
  *   check   <book> [--lang en]           Re-run editorial checks on saved drafts
  *   seed-sql <book> [--lang en] [--out f] [--publish-book]  Write an idempotent SQL seed for local dev
- *   upload  <book> [--lang en]           Send drafts to Supabase as status 'draft' for review in the CMS
+ *   upload  <book> [--lang en] [--drafts-dir d]  Send drafts to Supabase as status 'draft' for review in the CMS
  *   audio   [--book b] [--provider dry-run|elevenlabs] [--limit n]   Narrate APPROVED lessons
  *   social  <book> [--drafts-dir d] [--cards-only]  Short-video scripts (Claude) + quote cards (SVG) for review
  *   export-demo <book> --drafts-dir d [--premium 6.5,6.35] [--daily 2.47]   Offline content bundle for the mobile demo mode
@@ -119,7 +119,13 @@ async function main() {
     case "upload": {
       const book = args[0]!;
       const corpus = await loadCorpus(book);
-      const drafts = (await loadDrafts(book, lang)).filter((d) => !hasErrors(d.issues));
+      const dir = flag(args, "drafts-dir");
+      const all = dir
+        ? await Promise.all(
+            (await readdir(dir)).filter((f) => f.endsWith(".json")).map(async (f) => JSON.parse(await readFile(join(dir, f), "utf8")) as DraftRecord),
+          )
+        : await loadDrafts(book, lang);
+      const drafts = all.filter((d) => !hasErrors(d.issues));
       const summary = await uploadRows(serviceClient(), buildRows(corpus, drafts));
       console.log(`Uploaded: ${summary.inserted} new, ${summary.updated} updated drafts.`);
       if (summary.skipped.length) console.log(`Skipped (already under review / published): ${summary.skipped.join(", ")}`);

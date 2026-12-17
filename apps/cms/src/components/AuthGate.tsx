@@ -69,6 +69,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
       <header className="top">
         <strong>Wisdom CMS</strong>
         <Link href="/">Review queue</Link>
+        <Link href="/books">Books</Link>
         <Link href="/sources">Sources &amp; licences</Link>
         <span style={{ flex: 1 }} />
         <span className="muted">{session.user.email}</span>

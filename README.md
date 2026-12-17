@@ -31,6 +31,9 @@ npm run typecheck
 
 ## Connect a real backend
 
+Step-by-step with GitHub secrets: [docs/SETUP.md](docs/SETUP.md).
+
+
 1. Create a Supabase project. Link it and apply migrations: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
 2. Copy `.env.example` files and fill in keys (see each app's section below).
 3. Load the Gita source text and drafts: `npm run pipeline -w pipeline -- upload bhagavad-gita` (see [pipeline/README.md](pipeline/README.md)).
