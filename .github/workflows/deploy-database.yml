@@ -35,5 +35,5 @@ jobs:
           echo "PROJECT_REF=$ref" >> "$GITHUB_ENV"
       - run: npx supabase link --project-ref "$PROJECT_REF"
       - name: Show pending migrations
-        run: npx supabase migration list --linked
-      - run: npx supabase db push
+        run: npx supabase migration list --remote
+      - run: npx supabase db push --remote
