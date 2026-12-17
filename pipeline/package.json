@@ -1,0 +1,25 @@
+{
+  "name": "@wisdom/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "wisdom-pipeline": "src/cli.ts" },
+  "scripts": {
+    "pipeline": "tsx --env-file-if-exists=.env src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@indic-transliteration/sanscript": "^2.0.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "@wisdom/shared": "*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

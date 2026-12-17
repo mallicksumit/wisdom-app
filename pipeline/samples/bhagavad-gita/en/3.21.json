@@ -1,0 +1,28 @@
+{
+  "book": "bhagavad-gita",
+  "language": "en",
+  "model": "claude-opus-5-5 (Claude Code session)",
+  "created_at": "2026-12-16T20:00:00Z",
+  "prompt_version": "lesson-v1",
+  "issues": [],
+  "ref": "3.21",
+  "draft": {
+    "title": "When people are watching what you do",
+    "working_translation": "Whatever a great person does, other people do the same. Whatever standard such a person sets, the world follows it.",
+    "context": "In Chapter 3, Arjuna asks why he should act at all if knowledge is higher than action. Krishna explains that action is unavoidable and that even the wise should act for the welfare of the world. He gives the example of King Janaka in the previous verse and then states this general principle about example and influence.",
+    "simple_meaning": "People learn more from what respected people do than from what they say. If you are in a position of influence, your actions become a standard for others.",
+    "deeper_meaning": "This verse belongs to Krishna's teaching on lokasaṅgraha, acting for the holding-together or welfare of the world. Traditional readings stress that even someone who has nothing personal to gain should continue to act rightly, because others take their cue from them. In the following verses Krishna applies this to himself, saying that he too continues to act so that people are not led astray.",
+    "modern_application": "A team leader who asks everyone to meet deadlines but arrives late to every meeting is teaching lateness, whatever the policy says. A parent who asks children to be kind but speaks harshly to others is teaching harshness.\n\nYou don't need a formal title for this verse to apply. Older siblings, senior colleagues, teachers and friends all set standards simply by how they behave. The practical question is not 'What do I tell people to do?' but 'What am I showing them is normal?'",
+    "reflection_question": "Who is quietly learning from your example right now, and what standard are your actions setting for them?",
+    "audio_script": "Welcome to today's lesson from the Bhagavad Gita, chapter three, verse twenty-one.\n\nIn plain English: Whatever a great person does, other people do the same. Whatever standard such a person sets, the world follows it.\n\nIn this chapter Arjuna is asking a sharp question. If wisdom is higher than action, why should he act at all? Krishna's answer is that action is part of life, and that the wise should keep acting for the good of the world. Then he gives this simple, powerful principle: people follow example.\n\nWe all know this from experience. Children copy what their parents do far more than what they say. New colleagues watch how experienced people really behave, not just what the handbook says.\n\nThe tradition connects this verse with an idea of acting for the welfare of everyone, of holding the world together. Even someone who has nothing to gain personally keeps acting well, because others are watching and learning.\n\nYou don't need to be a leader with a title for this to matter. If you are a parent, an older sibling, a teacher, a manager or simply a friend, your everyday actions are quietly setting a standard for someone.\n\nSo instead of asking, 'What should I tell people to do?', try asking, 'What am I showing them is normal?'\n\nHere is your reflection for today: Who is learning from your example right now, and what standard are your actions setting for them?\n\nThank you for listening.",
+    "topics": [
+      "leadership",
+      "duty"
+    ],
+    "related_refs": [
+      "3.20",
+      "3.22"
+    ],
+    "editor_notes": "'Śreṣṭha' translated as 'a great person'; alternatives include 'the best' or 'a leading person'."
+  }
+}

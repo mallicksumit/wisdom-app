@@ -1,0 +1,22 @@
+{
+  "name": "wisdom-app",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "pipeline"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:test": "bash supabase/test/run.sh",
+    "pipeline": "npm run pipeline -w pipeline --"
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

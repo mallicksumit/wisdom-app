@@ -1,0 +1,63 @@
+# Drafts lessons with Claude and sends them to the CMS as drafts for editorial
+# review. Manual trigger only, so every run (and its API cost) is deliberate.
+name: Content pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: Book slug
+        default: bhagavad-gita
+      refs:
+        description: 'Verses to draft with Claude, e.g. "2.47", "2.47-2.55" or "3". Leave empty to skip drafting.'
+        required: false
+      upload_samples:
+        description: Also upload the 6 sample Gita lessons (as drafts)
+        type: boolean
+        default: false
+      language:
+        description: Lesson language
+        default: en
+      upload:
+        description: Upload drafts to Supabase for review
+        type: boolean
+        default: true
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    env:
+      BOOK: ${{ inputs.book }}
+      REFS: ${{ inputs.refs }}
+      LANG_CODE: ${{ inputs.language }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Draft lessons
+        if: inputs.refs != ''
+        run: npm run pipeline -- draft "$BOOK" "$REFS" --lang "$LANG_CODE"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Check drafts
+        if: inputs.refs != ''
+        run: npm run pipeline -- check "$BOOK" --lang "$LANG_CODE"
+        continue-on-error: true
+      - name: Upload sample lessons as drafts
+        if: inputs.upload_samples
+        run: npm run pipeline -- upload bhagavad-gita --drafts-dir samples/bhagavad-gita/en
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Upload to CMS as drafts
+        if: inputs.upload && inputs.refs != ''
+        run: npm run pipeline -- upload "$BOOK" --lang "$LANG_CODE"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lesson-drafts
+          path: pipeline/output/drafts
+          if-no-files-found: ignore
