@@ -10,6 +10,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +18,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - name: Resolve project ref
+        # Accepts the bare 20-letter ref, a pasted dashboard/project URL, or falls back to SUPABASE_URL.
+        run: |
+          ref=$(printf '%s' "$SUPABASE_PROJECT_REF" | grep -oE '(^|[^a-z])[a-z]{20}([^a-z]|$)' | grep -oE '[a-z]{20}' | head -1 || true)
+          src=SUPABASE_PROJECT_REF
+          if [ -z "$ref" ]; then
+            ref=$(printf '%s' "$SUPABASE_URL" | sed -nE 's#^https?://([a-z]{20})\.supabase\.co.*#\1#p')
+            src=SUPABASE_URL
+          fi
+          if [ -z "$ref" ]; then
+            echo "::error::Could not find a 20-letter project ref. SUPABASE_PROJECT_REF has ${#SUPABASE_PROJECT_REF} characters; SUPABASE_URL is $([ -n "$SUPABASE_URL" ] && echo set || echo empty)."
+            exit 1
+          fi
+          echo "Using project ref from $src"
+          echo "PROJECT_REF=$ref" >> "$GITHUB_ENV"
+      - run: npx supabase link --project-ref "$PROJECT_REF"
       - name: Show pending migrations
         run: npx supabase migration list
       - run: npx supabase db push
