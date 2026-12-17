@@ -36,4 +36,4 @@ jobs:
       - run: npx supabase link --project-ref "$PROJECT_REF"
       - name: Show pending migrations
         run: npx supabase migration list --remote
-      - run: npx supabase db push --remote
+      - run: npx supabase db push --remote --yes
